@@ -31,7 +31,7 @@ function MyApp() {
         return promise;
     }
     function deleteUser(user) {
-        const id = user["id"]
+        const id = user["_id"]
         const promise = fetch(`http://localhost:8000/users/${id}`, {
             method: "DELETE",
             headers: {
