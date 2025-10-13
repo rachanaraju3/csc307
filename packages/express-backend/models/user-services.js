@@ -1,9 +1,11 @@
 import mongoose from "mongoose";
 import userModel from "express-backend/models/user.js";
+import dotenv from "dotenv";
+dotenv.config();
 
 mongoose.set("debug", true);
 
-mongoose.connect('mongodb+srv://rachanaraju03_db_user:2fkoqiY6GAjnQEqk@cluster0.orahk6i.mongodb.net/csc307?retryWrites=true&w=majority&appName=Cluster0',{}).catch((error)=>console.log(error));
+mongoose.connect(process.env.MONGO_URI,{}).catch((error)=>console.log(error));
 
 function getUsers(name, job) {
     let promise;
