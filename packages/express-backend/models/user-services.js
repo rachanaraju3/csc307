@@ -1,9 +1,11 @@
 import mongoose from "mongoose";
 import userModel from "express-backend/models/user.js";
+import dotenv from "dotenv";
+dotenv.config();
 
 mongoose.set("debug", true);
 
-mongoose.connect('***REMOVED***',{}).catch((error)=>console.log(error));
+mongoose.connect(process.env.MONGO_URI,{}).catch((error)=>console.log(error));
 
 function getUsers(name, job) {
     let promise;
